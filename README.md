@@ -58,3 +58,23 @@ Android 17 the system asks for local network access on first launch; allow it.
 | Nested 900 / italic spans | Black and Italic inside the line | Whole line Regular |
 | `TextInput` weight 900 | Merriweather Black | Regular |
 | React Native `Text` ladder | Light, Regular, Bold, Black, Italic | Correct |
+
+![@expo/ui ladder vs React Native ladder](media/expo-ui-vs-rn.png)
+
+Left: `@expo/ui` `Text`, every row is the regular face. Right: React Native
+`Text`, same family and weights.
+
+## Media
+
+| File | Content |
+| --- | --- |
+| [media/bug-screen.png](media/bug-screen.png) | Full screen, all four blocks |
+| [media/expo-ui-vs-rn.png](media/expo-ui-vs-rn.png) | `@expo/ui` ladder next to the React Native ladder |
+| [media/expo-ui-ladder.png](media/expo-ui-ladder.png) | `@expo/ui` ladder crop |
+| [media/rn-ladder.png](media/rn-ladder.png) | React Native ladder crop |
+| [media/nested-spans.png](media/nested-spans.png) | Nested span line |
+| [media/textinput-900.png](media/textinput-900.png) | `TextInput` with weight 900 |
+| [media/bug-recording.mp4](media/bug-recording.mp4) | Cold launch recording |
+| [media/bug-recording.gif](media/bug-recording.gif) | Same recording as GIF |
+| [media/emulator-info.txt](media/emulator-info.txt) | Emulator and host versions |
+
