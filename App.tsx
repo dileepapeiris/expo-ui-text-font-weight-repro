@@ -1,3 +1,5 @@
+import { Column, Host } from '@expo/ui';
+import { Text } from '@expo/ui/jetpack-compose';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 
@@ -13,6 +15,17 @@ export default function App() {
         "Merriweather" is registered through the expo-font config plugin as one
         family with 300, 400, 700, 900 and 400-italic faces (app.json).
       </RNText>
+
+      <RNText style={styles.label}>@expo/ui Text, fontWeight 300 → 900 (bug)</RNText>
+      <Host style={styles.ladderHost}>
+        <Column spacing={6}>
+          {WEIGHTS.map((weight) => (
+            <Text key={weight} style={{ fontFamily: FAMILY, fontSize: 24, fontWeight: weight }}>
+              {`Weight ${weight}`}
+            </Text>
+          ))}
+        </Column>
+      </Host>
     </ScrollView>
   );
 }
@@ -22,4 +35,5 @@ const styles = StyleSheet.create({
   title: { color: '#111', fontSize: 20, fontWeight: '600' },
   note: { color: '#333', fontSize: 14, lineHeight: 20 },
   label: { color: '#666', fontSize: 12, marginTop: 10, textTransform: 'uppercase' },
+  ladderHost: { height: 190 },
 });
