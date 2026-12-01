@@ -25,7 +25,16 @@
             "fonts": [
               {
                 "fontFamily": "Merriweather",
-                "fontDefinitions": []
+                "fontDefinitions": [
+                  {
+                    "path": "./node_modules/@expo-google-fonts/merriweather/300Light/Merriweather_300Light.ttf",
+                    "weight": 300
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/merriweather/400Regular/Merriweather_400Regular.ttf",
+                    "weight": 400
+                  }
+                ]
               }
             ]
           }
