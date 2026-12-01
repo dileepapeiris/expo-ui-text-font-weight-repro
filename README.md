@@ -111,6 +111,10 @@ To try it, apply the patch to `node_modules/@expo/ui/android`, remove the
 so Gradle compiles the module from source instead of the prebuilt AAR, and run
 `npx expo run:android` again.
 
+| Before (@expo/ui 58.0.30) | After (patched, built from source) |
+| --- | --- |
+| ![Before](media/before-expo-ui.png) | ![After](media/after-expo-ui.png) |
+
 ## Workaround
 
 Register each face as its own family name (for example `Merriweather-Bold`)
