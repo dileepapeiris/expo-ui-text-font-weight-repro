@@ -97,6 +97,20 @@ style, for nested spans and for `TextFieldTextStyleRecord.toTextStyle()`.
 `ReactFontManager.getTypeface(name, weight, italic, assets)` already resolves
 the matching face from the registered family XML.
 
+## Fix
+
+[patches/expo-ui-android-font-weight.diff](patches/expo-ui-android-font-weight.diff)
+changes `resolveFontFamily()` to take the effective weight and style and to
+resolve the face with `ReactFontManager.getTypeface(name, weight, italic, assets)`.
+`TextContent` passes its weight and style (own props, then the typography
+token), nested spans inherit the family, weight and style of their parent, and
+`TextInput` passes its weight.
+
+To try it, apply the patch to `node_modules/@expo/ui/android`, remove the
+`android.publication` block from `node_modules/@expo/ui/expo-module.config.json`
+so Gradle compiles the module from source instead of the prebuilt AAR, and run
+`npx expo run:android` again.
+
 ## Workaround
 
 Register each face as its own family name (for example `Merriweather-Bold`)
