@@ -1,4 +1,4 @@
-import { Column, Host } from '@expo/ui';
+import { Column, Host, TextInput } from '@expo/ui';
 import { Text } from '@expo/ui/jetpack-compose';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
@@ -37,6 +37,14 @@ export default function App() {
           <Text style={{ fontStyle: 'italic' }}>italic</Text> in one line
         </Text>
       </Host>
+
+      <RNText style={styles.label}>@expo/ui TextInput, fontWeight 900 (bug)</RNText>
+      <Host style={styles.inputHost}>
+        <TextInput
+          defaultValue="Weight 900 input"
+          textStyle={{ fontFamily: FAMILY, fontSize: 20, fontWeight: '900' }}
+        />
+      </Host>
     </ScrollView>
   );
 }
@@ -48,4 +56,12 @@ const styles = StyleSheet.create({
   label: { color: '#666', fontSize: 12, marginTop: 10, textTransform: 'uppercase' },
   ladderHost: { height: 190 },
   spanHost: { height: 70 },
+  inputHost: {
+    borderColor: '#c8c8c8',
+    borderRadius: 10,
+    borderWidth: 1,
+    height: 56,
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+  },
 });
