@@ -29,6 +29,14 @@ export default function App() {
           </Text>
         </Column>
       </Host>
+
+      <RNText style={styles.label}>@expo/ui nested spans (bug)</RNText>
+      <Host style={styles.spanHost}>
+        <Text style={{ fontFamily: FAMILY, fontSize: 22, fontWeight: '300' }}>
+          Light, <Text style={{ fontWeight: '900' }}>black</Text> and{' '}
+          <Text style={{ fontStyle: 'italic' }}>italic</Text> in one line
+        </Text>
+      </Host>
     </ScrollView>
   );
 }
@@ -39,4 +47,5 @@ const styles = StyleSheet.create({
   note: { color: '#333', fontSize: 14, lineHeight: 20 },
   label: { color: '#666', fontSize: 12, marginTop: 10, textTransform: 'uppercase' },
   ladderHost: { height: 190 },
+  spanHost: { height: 70 },
 });
