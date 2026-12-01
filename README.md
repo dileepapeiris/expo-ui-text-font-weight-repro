@@ -17,3 +17,20 @@ matching face from the same family.
 | `react-native` | 0.88.1 |
 | `@expo-google-fonts/merriweather` | 0.4.2 |
 
+Device: Pixel-class emulator `Medium_Phone_API_37.0`, Android 17 (API 37).
+See [media/emulator-info.txt](media/emulator-info.txt).
+
+## Setup
+
+`app.json` registers one `Merriweather` family through the `expo-font` config
+plugin with five faces: weights 300, 400, 700, 900 and a 400 italic. Prebuild
+generates `res/font/xml_merriweather.xml` with all five entries and
+`MainApplication.kt` registers it with `ReactFontManager.addCustomFont`.
+
+## Run
+
+```sh
+npm install
+npx expo run:android
+```
+
