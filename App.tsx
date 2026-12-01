@@ -1,13 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.screen}>
+      <RNText style={styles.title}>Custom family weight ladder</RNText>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  screen: { backgroundColor: '#fff', flexGrow: 1, gap: 8, padding: 20, paddingTop: 56 },
+  title: { color: '#111', fontSize: 20, fontWeight: '600' },
 });
