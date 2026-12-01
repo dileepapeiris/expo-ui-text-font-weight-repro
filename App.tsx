@@ -24,6 +24,9 @@ export default function App() {
               {`Weight ${weight}`}
             </Text>
           ))}
+          <Text style={{ fontFamily: FAMILY, fontSize: 24, fontStyle: 'italic' }}>
+            Italic 400
+          </Text>
         </Column>
       </Host>
     </ScrollView>
