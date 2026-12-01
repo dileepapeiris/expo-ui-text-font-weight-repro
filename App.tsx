@@ -45,6 +45,16 @@ export default function App() {
           textStyle={{ fontFamily: FAMILY, fontSize: 20, fontWeight: '900' }}
         />
       </Host>
+
+      <RNText style={styles.label}>React Native Text, same family (expected)</RNText>
+      <View style={styles.rnBlock}>
+        {WEIGHTS.map((weight) => (
+          <RNText key={weight} style={[styles.rn, { fontWeight: weight }]}>
+            {`Weight ${weight}`}
+          </RNText>
+        ))}
+        <RNText style={[styles.rn, { fontStyle: 'italic' }]}>Italic 400</RNText>
+      </View>
     </ScrollView>
   );
 }
@@ -64,4 +74,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 14,
   },
+  rnBlock: { gap: 6 },
+  rn: { color: '#000', fontFamily: FAMILY, fontSize: 24 },
 });
