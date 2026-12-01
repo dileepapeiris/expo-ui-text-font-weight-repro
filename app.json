@@ -41,6 +41,11 @@
                   {
                     "path": "./node_modules/@expo-google-fonts/merriweather/900Black/Merriweather_900Black.ttf",
                     "weight": 900
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/merriweather/400Regular_Italic/Merriweather_400Regular_Italic.ttf",
+                    "weight": 400,
+                    "style": "italic"
                   }
                 ]
               }
