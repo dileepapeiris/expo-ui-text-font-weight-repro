@@ -34,3 +34,27 @@ npm install
 npx expo run:android
 ```
 
+`@expo/ui` is not in Expo Go, so a development build is required. On
+Android 17 the system asks for local network access on first launch; allow it.
+
+## What the screen shows
+
+`App.tsx` renders four blocks with the same family:
+
+1. `@expo/ui` `Text` weight ladder: 300, 400, 700, 900 and an italic line.
+2. `@expo/ui` nested spans: a 300 sentence with a 900 span and an italic span.
+3. `@expo/ui` `TextInput` with `fontWeight: '900'`.
+4. React Native `Text` with the same ladder, as the expected rendering.
+
+## Results
+
+| Block | Expected | Actual |
+| --- | --- | --- |
+| `Text` weight 300 | Merriweather Light | Regular |
+| `Text` weight 400 | Merriweather Regular | Regular |
+| `Text` weight 700 | Merriweather Bold | Regular |
+| `Text` weight 900 | Merriweather Black | Regular |
+| `Text` italic | Merriweather Italic | Regular, upright |
+| Nested 900 / italic spans | Black and Italic inside the line | Whole line Regular |
+| `TextInput` weight 900 | Merriweather Black | Regular |
+| React Native `Text` ladder | Light, Regular, Bold, Black, Italic | Correct |
