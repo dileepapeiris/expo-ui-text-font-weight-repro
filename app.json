@@ -15,6 +15,22 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "dev.dileepapeiris.expouitextfontweightrepro"
-    }
+    },
+    "newArchEnabled": true,
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Merriweather",
+                "fontDefinitions": []
+              }
+            ]
+          }
+        }
+      ]
+    ]
   }
 }
