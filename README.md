@@ -115,6 +115,15 @@ so Gradle compiles the module from source instead of the prebuilt AAR, and run
 | --- | --- |
 | ![Before](media/before-expo-ui.png) | ![After](media/after-expo-ui.png) |
 
+| File | Content |
+| --- | --- |
+| [media/fixed-screen.png](media/fixed-screen.png) | Full screen with the patch |
+| [media/before-after.png](media/before-after.png) | `@expo/ui` blocks before and after, side by side |
+| [media/fixed-recording.mp4](media/fixed-recording.mp4) | Cold launch recording with the patch |
+| [media/fixed-recording.gif](media/fixed-recording.gif) | Same recording as GIF |
+
+![Cold launch with the patch](media/fixed-recording.gif)
+
 ## Workaround
 
 Register each face as its own family name (for example `Merriweather-Bold`)
