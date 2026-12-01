@@ -78,3 +78,26 @@ Left: `@expo/ui` `Text`, every row is the regular face. Right: React Native
 | [media/bug-recording.gif](media/bug-recording.gif) | Same recording as GIF |
 | [media/emulator-info.txt](media/emulator-info.txt) | Emulator and host versions |
 
+![Cold launch recording](media/bug-recording.gif)
+
+## Likely cause
+
+`packages/expo-ui/android/src/main/java/expo/modules/ui/TextView.kt`,
+`resolveFontFamily()` resolves a custom family with
+
+```kotlin
+ReactFontManager.getInstance().getTypeface(name, Typeface.NORMAL, context.assets)
+```
+
+so the `FontFamily` handed to Compose only contains the regular typeface. The
+weight and style go on the Compose `TextStyle`, but with a single-face
+`FontFamily(typeface)` Compose has nothing bolder or italic to select, and it
+does not synthesize them. The same call is used for the merged `TextContent`
+style, for nested spans and for `TextFieldTextStyleRecord.toTextStyle()`.
+`ReactFontManager.getTypeface(name, weight, italic, assets)` already resolves
+the matching face from the registered family XML.
+
+## Workaround
+
+Register each face as its own family name (for example `Merriweather-Bold`)
+and pass that name as `fontFamily`, instead of relying on `fontWeight`.
